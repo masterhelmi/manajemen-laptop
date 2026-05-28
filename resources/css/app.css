@@ -1,0 +1,96 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.table > thead {
+    background-color: #f1f5f9;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.table-hover > tbody > tr:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.badge-available {
+    background-color: #0d9488;
+    color: white;
+}
+
+.badge-booked {
+    background-color: #f59e0b;
+    color: white;
+}
+
+.badge-sold {
+    background-color: #ef4444;
+    color: white;
+}
+
+.badge-pending {
+    background-color: #64748b;
+    color: white;
+}
+
+.badge-cancelled {
+    background-color: #ef4444;
+    color: white;
+    opacity: 0.7;
+}
+
+.toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1060;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1a73e8 100%);
+}
+
+.product-grid .card {
+    transition: box-shadow 0.2s ease;
+}
+
+.product-grid .card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation fallbacks */
+.navbar-nav .nav-link.btn-link:hover {
+    text-decoration: none;
+}
+
+/* Fix: Tailwind v4 .collapse (visibility: collapse) conflicts with Bootstrap .collapse */
+.collapse:not(.navbar-collapse) {
+    visibility: visible;
+}
+.navbar-collapse.collapse {
+    visibility: visible;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-nav .btn {
+        width: 100%;
+        margin-top: 0.25rem;
+    }
+}
